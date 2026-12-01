@@ -111,7 +111,16 @@
           ]
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "preparation": {
+        "title": "Come preparare il confronto fra materiali",
+        "questions": [
+          "Quale elemento stai confrontando: struttura, parete, copertura o isolamento? Annota dimensioni, stratigrafia prevista e condizioni d’uso disponibili nel progetto.",
+          "Le proposte descrivono lo stesso impiego? Raccogli schede e documenti della configurazione offerta, insieme alle lavorazioni e alle finiture comprese.",
+          "Chi verifica la compatibilità con il resto dell’opera? Individua il referente di progetto e annota le informazioni ancora da chiarire prima dell’ordine."
+        ],
+        "result": "Prepara una tabella con una colonna per ogni proposta: materiale, impiego, documenti ricevuti, opere comprese, quantità e domande aperte. Le guide della sezione aiutano a costruire questo confronto; la scelta finale va collegata al progetto."
+      }
     },
     {
       "path": "/impianti/",
@@ -136,7 +145,16 @@
           ]
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "preparation": {
+        "title": "Le informazioni da raccogliere prima di chiedere un’offerta",
+        "questions": [
+          "Quali locali e utilizzi deve servire l’impianto? Prepara una planimetria e una descrizione degli orari d’uso, distinguendo l’impianto esistente dal lavoro desiderato.",
+          "Quali opere entrano nel preventivo? Annota componenti, distribuzione, regolazione, interventi murari, ripristini e attività eventualmente affidate a soggetti diversi.",
+          "Come sarà gestito l’impianto dopo la consegna? Chiedi quali documenti, istruzioni e informazioni sulla manutenzione saranno forniti e chi seguirà l’assistenza."
+        ],
+        "result": "Consegna agli interlocutori lo stesso riepilogo di ambienti, esigenze e vincoli. Poi confronta le offerte per contenuto e responsabilità, tenendo separate le informazioni già verificate dalle ipotesi da approfondire durante il sopralluogo."
+      }
     },
     {
       "path": "/incentivi-bonus/",
@@ -186,7 +204,16 @@
           ]
         }
       ],
-      "aliases": []
+      "aliases": [],
+      "preparation": {
+        "title": "Valutare uno strumento con una prova concreta",
+        "questions": [
+          "Quale attività vuoi migliorare: coordinamento del progetto, rilievi, controllo dei documenti o organizzazione delle lavorazioni? Descrivi il passaggio attuale prima di scegliere il software.",
+          "Quali dati entrano ed escono dal sistema? Chiarisci formati, responsabili degli aggiornamenti, accessi e modalità con cui recuperare i documenti.",
+          "Come verificherai il risultato? Scegli una commessa pilota e misura tempo impiegato, correzioni necessarie e qualità delle informazioni condivise."
+        ],
+        "result": "Scrivi un breve piano di prova con obiettivo, attività, persone coinvolte e criterio di confronto. Per gli strumenti di intelligenza artificiale prevedi una verifica umana degli output prima di usarli nei documenti di lavoro."
+      }
     },
     {
       "path": "/normative/",

@@ -555,7 +555,7 @@ ARTICLES.append(dict(
         ("Quanto costa cambiare tutti gli infissi di un appartamento?",
          "Per un appartamento di 90–100 mq con 6–8 finestre, nel 2026 la spesa posata è indicativamente di <strong>5.000–8.000 euro in PVC</strong>, 8.000–12.000 euro in alluminio a taglio termico e 9.000–14.000 euro in legno. Con la detrazione del 50% la spesa netta si dimezza nel recupero decennale."),
         ("I nuovi serramenti rientrano nell'ecobonus 2026?",
-         "Sì: la sostituzione degli infissi è agevolata con la <strong>detrazione del 50%</strong> (36% per le seconde case) su un massimale di 60.000 euro, a condizione di rispettare i limiti di trasmittanza Uw della zona climatica, pagare con bonifico parlante e trasmettere la pratica ENEA entro 90 giorni dalla fine lavori."),
+         "Sì: la sostituzione degli infissi è agevolata con la <strong>detrazione del 50%</strong> (36% per le seconde case) fino a una detrazione massima di 60.000 euro, a condizione di rispettare i limiti di trasmittanza Uw della zona climatica, pagare con bonifico parlante e trasmettere la pratica ENEA entro 90 giorni dalla fine lavori."),
     ],
     sources="<strong>Fonti:</strong> UNI EN 14351-1 (marcatura CE finestre); D.M. Requisiti Minimi e decreti FER per i limiti di trasmittanza; ENEA — portale detrazioni; ANFIT — dati di mercato serramenti; listini di settore 2026. I prezzi sono medie indicative: richiedere sempre più preventivi a parità di capitolato. Contenuto a scopo informativo.",
     tags=[
@@ -668,7 +668,7 @@ ARTICLES.append(dict(
           <blockquote>«Il triplo vetro non è un prodotto, è una scelta di sistema: vetro, telaio, ferramenta e posa devono essere pensati insieme. Comprare il vetro migliore e montarlo sul profilo più economico è come mettere gomme da neve su un'auto senza freni.»</blockquote>
 
           <h2 id="incentivi">Detrazioni 2026 per le finestre con triplo vetro</h2>
-          <p>Le finestre con triplo vetro rientrano a pieno titolo nell'<a href="/incentivi-bonus/ecobonus-2026-come-funziona/">ecobonus 2026</a>: detrazione del 50% per l'abitazione principale e del 36% per le altre unità, massimale di 60.000 euro, a condizione di rispettare i limiti di trasmittanza Uw della zona climatica. Nelle zone E ed F il triplo vetro è spesso l'unico modo per rientrare nei limiti con finestre di grande formato; nelle zone centrali e meridionali un buon doppio vetro è sufficiente, e il triplo resta una scelta di comfort più che di conformità.</p>
+          <p>Le finestre con triplo vetro rientrano a pieno titolo nell'<a href="/incentivi-bonus/ecobonus-2026-come-funziona/">ecobonus 2026</a>: detrazione del 50% per l'abitazione principale e del 36% per le altre unità, detrazione massima di 60.000 euro, a condizione di rispettare i limiti di trasmittanza Uw della zona climatica. Nelle zone E ed F il triplo vetro è spesso l'unico modo per rientrare nei limiti con finestre di grande formato; nelle zone centrali e meridionali un buon doppio vetro è sufficiente, e il triplo resta una scelta di comfort più che di conformità.</p>
           <p>Restano validi gli adempimenti consueti: bonifico parlante, schede tecniche con Uw certificato secondo UNI EN 14351-1 e <strong>trasmissione ENEA entro 90 giorni</strong> dalla fine dei lavori. Chi combina serramenti e cappotto nello stesso intervento può valutare con il tecnico il percorso agevolativo più favorevole, tenendo separati i computi delle spese.</p>
 ''',
     faq_title="Domande frequenti sul triplo vetro",
@@ -809,7 +809,7 @@ ARTICLES.append(dict(
           </ol>
 
           <h2 id="detrazioni">Detrazioni 2026: quanto si recupera</h2>
-          <p>La sostituzione degli infissi è tra gli interventi coperti dall'<a href="/incentivi-bonus/ecobonus-2026-come-funziona/">ecobonus 2026</a>: detrazione del <strong>50%</strong> sulla prima casa (36% sulle altre unità) con massimale di 60.000 euro, recuperata in 10 rate annuali. Condizioni: rispetto dei limiti di trasmittanza della zona climatica, bonifico parlante e pratica ENEA entro 90 giorni. L'IVA agevolata al 10% si applica alla fornitura con posa in edilizia residenziale.</p>
+          <p>La sostituzione degli infissi è tra gli interventi coperti dall'<a href="/incentivi-bonus/ecobonus-2026-come-funziona/">ecobonus 2026</a>: detrazione del <strong>50%</strong> sulla prima casa (36% sulle altre unità) con una detrazione massima di 60.000 euro, recuperata in 10 rate annuali. Condizioni: rispetto dei limiti di trasmittanza della zona climatica, bonifico parlante e pratica ENEA entro 90 giorni. L'IVA agevolata al 10% si applica alla fornitura con posa in edilizia residenziale.</p>
           <p>Il calcolo finale cambia la prospettiva dei prezzi: una finestra in PVC da 800 euro posata costa al proprietario 400 euro netti distribuiti in dieci anni, cioè 40 euro l'anno per un componente che dura 30–40 anni e taglia le dispersioni del foro finestra del 60–70%. Pochi interventi edilizi hanno un rapporto altrettanto favorevole tra spesa netta, durata e risparmio energetico.</p>
 ''',
     faq_title="Domande frequenti sui prezzi degli infissi al mq",
@@ -823,7 +823,7 @@ ARTICLES.append(dict(
         ("Quanto costa cambiare le finestre di un trilocale nel 2026?",
          "Per un trilocale di 90–100 mq con 7 vani finestra la spesa posata è indicativamente di <strong>6.500–9.500 euro</strong> in PVC di fascia medio-alta o alluminio base, IVA 10% inclusa. Con la detrazione del 50% il costo netto scende a 3.250–4.750 euro recuperati in 10 anni."),
         ("Gli infissi comprati nel 2026 godono ancora delle detrazioni?",
-         "Sì: l'ecobonus 2026 prevede la <strong>detrazione del 50%</strong> sulla prima casa (36% sulle seconde case) con massimale di 60.000 euro, a condizione di rispettare i limiti di trasmittanza Uw, pagare con bonifico parlante e trasmettere la pratica ENEA entro 90 giorni dalla fine lavori."),
+         "Sì: l'ecobonus 2026 prevede la <strong>detrazione del 50%</strong> sulla prima casa (36% sulle seconde case) con una detrazione massima di 60.000 euro, a condizione di rispettare i limiti di trasmittanza Uw, pagare con bonifico parlante e trasmettere la pratica ENEA entro 90 giorni dalla fine lavori."),
     ],
     sources="<strong>Fonti:</strong> listini di produttori e rivenditori rilevati a giugno-luglio 2026; ANFIT; UNI 11673-1 (posa in opera dei serramenti); ENEA — portale detrazioni. I prezzi sono medie indicative nazionali: per il proprio caso richiedere sempre tre preventivi a parità di capitolato. Contenuto a scopo informativo.",
     tags=[

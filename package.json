@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Il Cardine — testata giornalistica online verticale sull'edilizia: ristrutturazioni, serramenti, efficienza energetica, materiali, impianti, incentivi, tecnologie e normative",
+  "description": "Il Cardine — testata online su involucro e riqualificazione energetica: cappotto, isolamento, APE, case green (EPBD)",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "node tools/build-editorial-navigation.mjs && node scripts/version-analytics-assets.cjs && node tools/build-sitemap.mjs && node tools/build-static.mjs && node scripts/check-editorial-length.mjs dist",

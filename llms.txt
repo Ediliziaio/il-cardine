@@ -1,6 +1,6 @@
 # Il Cardine
 
-> Il Cardine è il sito italiano specializzato in **efficienza energetica e impianti per la casa**: cappotto termico e involucro, fotovoltaico e accumulo, pompe di calore, ventilazione meccanica controllata, riscaldamento a pavimento e domotica. Ogni guida spiega come funziona l'intervento, in quali condizioni rende davvero e quanto costa, con rese reali anziché valori nominali. Le guide sono verificate su fonti primarie (GSE, ENEA, Agenzia delle Entrate, norme UE e nazionali) e riportano data di revisione visibile.
+> Il Cardine è la testata online sull'**involucro e la riqualificazione energetica degli edifici**: cappotto termico, isolamento di tetti, pareti e solai, infissi, ponti termici, attestato di prestazione energetica (APE) e direttiva europea case green (EPBD). Scrive per proprietari di casa, amministratori di condominio e tecnici. Ogni guida spiega come funziona l'intervento, quanto costa e cosa cambia nella classe energetica, con i riferimenti alle fonti (ENEA, GSE, Agenzia delle Entrate, norme UE e nazionali) e la data di revisione.
 
 ## Indice dei costi degli interventi (pagina di riferimento)
 

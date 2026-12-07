@@ -123,6 +123,56 @@
       "source": "/prezzi-edilizia-2026",
       "destination": "/convenienza-energetica-2026/",
       "permanent": true
+    },
+    {
+      "source": "/serramenti-infissi/top-5-produttori-serramenti-italia/",
+      "destination": "https://www.mediaedile.it/materiali-prodotti/top-10-produttori-serramenti-italia",
+      "permanent": true
+    },
+    {
+      "source": "/serramenti-infissi/top-5-produttori-serramenti-italia",
+      "destination": "https://www.mediaedile.it/materiali-prodotti/top-10-produttori-serramenti-italia",
+      "permanent": true
+    },
+    {
+      "source": "/materiali-costruzione/materiali-isolanti-confronto/",
+      "destination": "https://www.gazzettaedile.it/materiali-da-costruzione/isolanti-termici-a-confronto",
+      "permanent": true
+    },
+    {
+      "source": "/materiali-costruzione/materiali-isolanti-confronto",
+      "destination": "https://www.gazzettaedile.it/materiali-da-costruzione/isolanti-termici-a-confronto",
+      "permanent": true
+    },
+    {
+      "source": "/tecnologie-innovazione/bim-obbligatorio-scadenze/",
+      "destination": "https://www.ilgiornaleedile.it/articoli/bim-obbligatorio-scadenze.html",
+      "permanent": true
+    },
+    {
+      "source": "/tecnologie-innovazione/bim-obbligatorio-scadenze",
+      "destination": "https://www.ilgiornaleedile.it/articoli/bim-obbligatorio-scadenze.html",
+      "permanent": true
+    },
+    {
+      "source": "/tecnologie-innovazione/stampa-3d-edilizia",
+      "destination": "https://www.rassegnaedile.it/tecnologie-innovazione/stampa-3d-edilizia-case/",
+      "permanent": true
+    },
+    {
+      "source": "/tecnologie-innovazione/stampa-3d-edilizia/",
+      "destination": "https://www.rassegnaedile.it/tecnologie-innovazione/stampa-3d-edilizia-case/",
+      "permanent": true
+    },
+    {
+      "source": "/tecnologie-innovazione/top-5-software-bim-edilizia",
+      "destination": "https://www.ilgiornaleedile.it/articoli/top-5-software-bim.html",
+      "permanent": true
+    },
+    {
+      "source": "/tecnologie-innovazione/top-5-software-bim-edilizia/",
+      "destination": "https://www.ilgiornaleedile.it/articoli/top-5-software-bim.html",
+      "permanent": true
     }
   ]
 }

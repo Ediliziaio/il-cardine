@@ -53,10 +53,9 @@
         },
         {
           "title": "Orientarsi dopo i lavori",
-          "description": "Se compare condensa, raccogli osservazioni prima di collegarla a una causa. Per la scelta del fornitore, parti invece dai criteri di confronto.",
+          "description": "Se compare condensa, raccogli osservazioni prima di collegarla a una causa e chiedi le verifiche giuste a chi ha posato.",
           "links": [
-            "/serramenti-infissi/condensa-dopo-sostituzione-finestre/",
-            "/serramenti-infissi/top-5-produttori-serramenti-italia/"
+            "/serramenti-infissi/condensa-dopo-sostituzione-finestre/"
           ]
         }
       ],
@@ -97,17 +96,15 @@
           "title": "Confrontare le soluzioni di progetto",
           "description": "Scegli il punto di partenza in base all’elemento dell’edificio che stai esaminando.",
           "links": [
-            "/materiali-costruzione/materiali-isolanti-confronto/",
             "/materiali-costruzione/laterizi-blocchi-termici-guida/",
             "/materiali-costruzione/edilizia-legno-xlam/"
           ]
         },
         {
           "title": "Collegare materiale e lavorazione",
-          "description": "Approfondisci le tipologie di calcestruzzo e, se il tema è pertinente al progetto, il percorso sulla stampa 3D.",
+          "description": "Approfondisci le tipologie di calcestruzzo e il loro impiego in cantiere.",
           "links": [
-            "/materiali-costruzione/calcestruzzo-tipologie-usi/",
-            "/tecnologie-innovazione/stampa-3d-edilizia/"
+            "/materiali-costruzione/calcestruzzo-tipologie-usi/"
           ]
         }
       ],
@@ -188,18 +185,15 @@
       "routes": [
         {
           "title": "Organizzare il progetto digitale",
-          "description": "Collega il quadro sul BIM alle domande da usare nel confronto dei software e degli altri strumenti.",
+          "description": "Prima di adottare uno strumento digitale, chiarisci quale lavoro deve alleggerire e chi ne verifica i risultati.",
           "links": [
-            "/tecnologie-innovazione/bim-obbligatorio-scadenze/",
-            "/tecnologie-innovazione/top-5-software-bim-edilizia/",
             "/tecnologie-innovazione/intelligenza-artificiale-cantiere/"
           ]
         },
         {
           "title": "Approfondire una tecnologia costruttiva",
-          "description": "Per capire di quale processo si sta discutendo, leggi insieme tecnologia e materiale impiegato.",
+          "description": "Per capire di quale processo si sta discutendo, parti dal materiale impiegato e dalle sue classi.",
           "links": [
-            "/tecnologie-innovazione/stampa-3d-edilizia/",
             "/materiali-costruzione/calcestruzzo-tipologie-usi/"
           ]
         }
@@ -275,10 +269,6 @@
       "path": "/materiali-costruzione/calcestruzzo-tipologie-usi/",
       "parts": [
         "Per approfondire un diverso processo di impiego del materiale, leggi ",
-        {
-          "path": "/tecnologie-innovazione/stampa-3d-edilizia/",
-          "label": "l’approfondimento sulla stampa 3D in edilizia"
-        },
         ". Il confronto con la ",
         {
           "path": "/normative/ntc-norme-tecniche-costruzioni/",

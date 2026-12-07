@@ -173,6 +173,46 @@
       "source": "/tecnologie-innovazione/top-5-software-bim-edilizia/",
       "destination": "https://www.ilgiornaleedile.it/articoli/top-5-software-bim.html",
       "permanent": true
+    },
+    {
+      "source": "/normative/sicurezza-cantiere-dlgs-81/",
+      "destination": "https://www.rassegnaedile.it/normative/sicurezza-cantiere-dlgs-81-guida/",
+      "permanent": true
+    },
+    {
+      "source": "/normative/sicurezza-cantiere-dlgs-81",
+      "destination": "https://www.rassegnaedile.it/normative/sicurezza-cantiere-dlgs-81-guida/",
+      "permanent": true
+    },
+    {
+      "source": "/normative/certificazione-ape-guida/",
+      "destination": "https://www.ilgiornaleedile.it/articoli/certificazione-ape-regole-2026.html",
+      "permanent": true
+    },
+    {
+      "source": "/normative/certificazione-ape-guida",
+      "destination": "https://www.ilgiornaleedile.it/articoli/certificazione-ape-regole-2026.html",
+      "permanent": true
+    },
+    {
+      "source": "/materiali-costruzione/calcestruzzo-tipologie-usi/",
+      "destination": "https://www.gazzettaedile.it/materiali-da-costruzione/calcestruzzo-tipi-caratteristiche",
+      "permanent": true
+    },
+    {
+      "source": "/materiali-costruzione/calcestruzzo-tipologie-usi",
+      "destination": "https://www.gazzettaedile.it/materiali-da-costruzione/calcestruzzo-tipi-caratteristiche",
+      "permanent": true
+    },
+    {
+      "source": "/impianti/domotica-casa-impianti-guida/",
+      "destination": "https://www.gazzettaedile.it/tecnologie-e-innovazione/casa-domotica-guida",
+      "permanent": true
+    },
+    {
+      "source": "/impianti/domotica-casa-impianti-guida",
+      "destination": "https://www.gazzettaedile.it/tecnologie-e-innovazione/casa-domotica-guida",
+      "permanent": true
     }
   ]
 }

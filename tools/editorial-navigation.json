@@ -99,13 +99,6 @@
             "/materiali-costruzione/laterizi-blocchi-termici-guida/",
             "/materiali-costruzione/edilizia-legno-xlam/"
           ]
-        },
-        {
-          "title": "Collegare materiale e lavorazione",
-          "description": "Approfondisci le tipologie di calcestruzzo e il loro impiego in cantiere.",
-          "links": [
-            "/materiali-costruzione/calcestruzzo-tipologie-usi/"
-          ]
         }
       ],
       "aliases": [],
@@ -129,8 +122,7 @@
           "description": "Leggi prima il sistema di distribuzione e poi le guide sui componenti con cui viene messo in relazione.",
           "links": [
             "/impianti/riscaldamento-a-pavimento-guida/",
-            "/efficienza-energetica/pompe-di-calore-come-funzionano/",
-            "/impianti/domotica-casa-impianti-guida/"
+            "/efficienza-energetica/pompe-di-calore-come-funzionano/"
           ]
         },
         {
@@ -189,13 +181,6 @@
           "links": [
             "/tecnologie-innovazione/intelligenza-artificiale-cantiere/"
           ]
-        },
-        {
-          "title": "Approfondire una tecnologia costruttiva",
-          "description": "Per capire di quale processo si sta discutendo, parti dal materiale impiegato e dalle sue classi.",
-          "links": [
-            "/materiali-costruzione/calcestruzzo-tipologie-usi/"
-          ]
         }
       ],
       "aliases": [],
@@ -219,15 +204,13 @@
           "description": "Strutture, prestazione energetica e riqualificazione sono ambiti distinti: scegli il quadro che corrisponde alla domanda da approfondire.",
           "links": [
             "/normative/ntc-norme-tecniche-costruzioni/",
-            "/normative/certificazione-ape-guida/",
             "/normative/direttiva-case-green-cosa-cambia/"
           ]
         },
         {
           "title": "Orientarsi durante i lavori",
-          "description": "Le guide seguenti affrontano sicurezza, documenti dell’intervento e raccolta delle informazioni quando il cantiere si interrompe.",
+          "description": "Le guide seguenti affrontano i documenti dell’intervento e la raccolta delle informazioni quando il cantiere si interrompe.",
           "links": [
-            "/normative/sicurezza-cantiere-dlgs-81/",
             "/ristrutturazioni/ristrutturare-casa-permessi-cila-scia/",
             "/normative/cantiere-abbandonato-impresa-sparita/"
           ]
@@ -263,17 +246,6 @@
           "label": "alla preparazione del sopralluogo termografico"
         },
         " spiega come preparare una richiesta di rilievo e quali dati raccogliere. Tieni distinta questa fase dalla scelta dei componenti dell’impianto."
-      ]
-    },
-    {
-      "path": "/materiali-costruzione/calcestruzzo-tipologie-usi/",
-      "parts": [
-        "Per collocare le domande sulle strutture nel loro quadro di riferimento, leggi la ",
-        {
-          "path": "/normative/ntc-norme-tecniche-costruzioni/",
-          "label": "guida alle NTC"
-        },
-        "."
       ]
     }
   ]

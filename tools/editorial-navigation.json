@@ -268,13 +268,12 @@
     {
       "path": "/materiali-costruzione/calcestruzzo-tipologie-usi/",
       "parts": [
-        "Per approfondire un diverso processo di impiego del materiale, leggi ",
-        ". Il confronto con la ",
+        "Per collocare le domande sulle strutture nel loro quadro di riferimento, leggi la ",
         {
           "path": "/normative/ntc-norme-tecniche-costruzioni/",
           "label": "guida alle NTC"
         },
-        " aiuta invece a collocare le domande sulle strutture nel loro quadro di riferimento."
+        "."
       ]
     }
   ]

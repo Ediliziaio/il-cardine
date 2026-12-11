@@ -200,6 +200,13 @@
       "archiveDescription": "Documenti dell’edificio, strutture, regole e organizzazione del cantiere.",
       "routes": [
         {
+          "title": "Leggere il Piano Casa",
+          "description": "A sei mesi dal decreto, distingui i tre pilastri e il ruolo dei programmi di edilizia integrata a iniziativa privata.",
+          "links": [
+            "/normative/piano-casa-sei-mesi-edilizia-integrata/"
+          ]
+        },
+        {
           "title": "Sanatorie e stato legittimo",
           "description": "Per le domande di condono ancora aperte, distingui la bozza in discussione dalla disciplina già vigente del Testo unico.",
           "links": [

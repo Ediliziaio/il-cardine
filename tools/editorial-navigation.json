@@ -200,6 +200,13 @@
       "archiveDescription": "Documenti dell’edificio, strutture, regole e organizzazione del cantiere.",
       "routes": [
         {
+          "title": "Sanatorie e stato legittimo",
+          "description": "Per le domande di condono ancora aperte, distingui la bozza in discussione dalla disciplina già vigente del Testo unico.",
+          "links": [
+            "/normative/condono-2027-bozza-stato-legittimo-vincoli/"
+          ]
+        },
+        {
           "title": "Individuare il tema tecnico",
           "description": "Strutture, prestazione energetica e riqualificazione sono ambiti distinti: scegli il quadro che corrisponde alla domanda da approfondire.",
           "links": [

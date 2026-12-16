@@ -51,7 +51,7 @@ const pages = [];
 })(root);
 
 // Regole per tipo di pagina (riproducono le priorita' curate del sito)
-const SERVICE = new Set(['chi-siamo/', 'contatti/', 'redazione/', 'pubblicita/', 'privacy/', 'cookie-policy/', 'sitemap/']);
+const SERVICE = new Set(['chi-siamo/', 'contatti/', 'diventa-autore/', 'redazione/', 'pubblicita/', 'privacy/', 'cookie-policy/', 'sitemap/']);
 const SILOS = new Set(['ristrutturazioni/', 'serramenti-infissi/', 'efficienza-energetica/', 'materiali-costruzione/', 'impianti/', 'incentivi-bonus/', 'tecnologie-innovazione/', 'normative/']);
 const PILLARS = new Set(['efficienza-energetica/pannelli-solari-guida/']); // pillar principale
 function rule(rel) {

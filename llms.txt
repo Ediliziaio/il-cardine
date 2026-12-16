@@ -35,6 +35,7 @@
 - [Chi siamo](https://www.ilcardine.it/chi-siamo/)
 - [Redazione](https://www.ilcardine.it/redazione/)
 - [Contatti](https://www.ilcardine.it/contatti/)
+- [Diventa autore](https://www.ilcardine.it/diventa-autore/)
 - [Mappa del sito](https://www.ilcardine.it/sitemap/)
 - [Feed RSS](https://www.ilcardine.it/feed.xml)
 

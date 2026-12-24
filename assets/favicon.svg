@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#16324f"/>
-  <rect x="16" y="10" width="32" height="44" rx="2" fill="none" stroke="#ffffff" stroke-width="4"/>
-  <rect x="12" y="26" width="6" height="14" rx="2" fill="#ffffff"/>
-  <circle cx="15" cy="33" r="4" fill="#e8702a"/>
-  <text x="30" y="46" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#e8702a">il</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#FBFAF8"/><rect width="10" height="64" fill="#D3CFC8"/><rect x="56" width="8" height="64" fill="#D3CFC8"/><rect x="30" width="26" height="64" fill="#EADDD6"/><path d="M12 -8C12 3 28 -11 28 0C28 11 12 -3 12 8C12 19 28 5 28 16C28 27 12 13 12 24C12 35 28 21 28 32C28 43 12 29 12 40C12 51 28 37 28 48C28 59 12 45 12 56C12 67 28 53 28 64C28 75 12 61 12 72" fill="none" stroke="#1F1B18" stroke-width="2.6"/><clipPath id="m"><path d="M30 0H56V64H30z"/></clipPath><path clip-path="url(#m)" d="M30 0L56 -26M30 10L56 -16M30 20L56 -6M30 30L56 4M30 40L56 14M30 50L56 24M30 60L56 34M30 70L56 44M30 80L56 54M30 90L56 64" stroke="#96391F" stroke-width="3.4"/><path d="M10 0V64M30 0V64M56 0V64" stroke="#1F1B18" stroke-width="2.4"/></svg>

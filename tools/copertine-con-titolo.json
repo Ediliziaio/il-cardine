@@ -1,0 +1,15 @@
+{
+  "_nota": "Articoli la cui copertina ha il titolo scritto dentro: negli elenchi escono senza foto (tools/impagina.mjs). Un articolo nuovo ha la foto di partenza: si aggiunge qui solo se la copertina contiene il titolo.",
+  "articoli": [
+    "/normative/salva-casa-stato-legittimo-cambi-uso/",
+    "/normative/project-financing-dl-220-prelazione-rimborsi/",
+    "/normative/bando-piano-casa-700-milioni-alloggi-erp/",
+    "/normative/piano-casa-sei-mesi-edilizia-integrata/",
+    "/normative/condono-2027-bozza-stato-legittimo-vincoli/",
+    "/normative/cantiere-abbandonato-impresa-sparita/",
+    "/serramenti-infissi/sostituzione-finestre-casa-abitata-organizzazione/",
+    "/serramenti-infissi/cassonetto-tapparella-scheda-sopralluogo/",
+    "/serramenti-infissi/condensa-dopo-sostituzione-finestre/",
+    "/efficienza-energetica/trovare-clienti-riqualificazione-energetica/"
+  ]
+}

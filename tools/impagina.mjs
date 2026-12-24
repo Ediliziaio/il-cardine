@@ -561,6 +561,7 @@ for (const p of SITO.values()) {
   h = h
     .replace(/<link\b[^>]*href="https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>\s*/g, "")
     .replace(STILE_GUIDA, "")
+    .replace(/(<meta\b(?=[^>]*name="theme-color")[^>]*content=")[^"]*"/, '$1#f3f2ef"')
     .replace(/<link\b[^>]*href="\/css\/style\.css"[^>]*>/, `<link rel="preload" href="/assets/fonts/spectral-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/css/style.css?v=${V_CSS}">`);
   if (!h.includes(`style.css?v=${V_CSS}`)) throw new Error(`${p.url}: foglio di stile non trovato`);
   h = h.replace("</body>", `<script defer src="/js/cardine.js?v=${V_JS}"></script>\n</body>`);

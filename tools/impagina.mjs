@@ -32,7 +32,6 @@ const impronta = (p) => createHash("sha256").update(readFileSync(p)).digest("hex
 
 const V_CSS = impronta(join(DIST, "css/style.css"));
 const V_JS = impronta(join(DIST, "js/cardine.js"));
-const ATTACCO = leggi(join(ROOT, "assets/disegno/attacco-finestra.svg")).trim();
 // Copertine con il titolo scritto dentro: negli elenchi l'articolo esce senza foto.
 const COPERTINE_CON_TITOLO = new Set(JSON.parse(leggi(join(ROOT, "tools/copertine-con-titolo.json"))).articoli);
 
@@ -51,11 +50,12 @@ const sezioneDi = (url) => SEZIONI.find((s) => url.startsWith(s.url));
 // Il campo della testata: da qui si sceglie l'apertura della prima pagina.
 const CAMPO = ["/efficienza-energetica/", "/serramenti-infissi/", "/materiali-costruzione/"];
 
-// Gruppi della sezione principale in prima pagina, per parte dell'edificio.
+// La sezione principale in prima pagina è una casa a tre piani: tetto, facciata, zoccolo con gli impianti.
+// L'ordine qui sotto è quello in cui si prova a quale piano sta un articolo; in pagina si va dal tetto in giù.
 const GRUPPI = [
-  { nome: "Cappotto, facciata e finestre", prova: /cappotto|facciat|finestr|cassonetto|persian|zoccol|balcon|soglia|insufflaggio|intercapedine|pluvial|parete/ },
-  { nome: "Tetto, solai e diagnosi", prova: /tetto|sottotetto|solaio|falde|copertura|pavimento|termografia|blower|condono|isolamento|\bape\b/ },
-  { nome: "Impianti ed energia", prova: /./ },
+  { nome: "Cappotto, facciata e finestre", piano: "facciata", prova: /cappotto|facciat|finestr|cassonetto|persian|zoccol|balcon|soglia|insufflaggio|intercapedine|pluvial|parete/ },
+  { nome: "Tetto, solai e diagnosi", piano: "tetto", prova: /tetto|sottotetto|solaio|falde|copertura|pavimento|termografia|blower|condono|isolamento|\bape\b/ },
+  { nome: "Impianti ed energia", piano: "zoccolo", prova: /./ },
 ];
 
 /* ---------- Attrezzi per l'HTML ---------- */
@@ -96,6 +96,8 @@ const dataItaliana = (iso) => {
   const [a, m, g] = iso.slice(0, 10).split("-").map(Number);
   return `${g === 1 ? "1°" : g} ${MESI[m - 1]} ${a}`;
 };
+/** Negli elenchi l'anno si scrive solo quando non è quello dell'ultimo articolo uscito. */
+const dataBreve = (iso) => (iso.slice(0, 4) === PER_DATA[0].data.slice(0, 4) ? dataItaliana(iso).replace(/ \d{4}$/, "") : dataItaliana(iso));
 
 /* ---------- Pagine ---------- */
 function pagine(dir) {
@@ -160,20 +162,29 @@ const PER_DATA = [...ARTICOLI.values()].sort((a, b) => (a.data < b.data ? 1 : a.
 const conFoto = (a) => a.img && !COPERTINE_CON_TITOLO.has(a.url);
 const segnalazione = (a) => (a.sponsorizzato ? '<span class="sponsor">Contenuto sponsorizzato</span>' : "");
 /**
- * forma: "grande" (foto e titolo grandi), "foto" (foto sopra), "riga" (miniatura a lato), "testo".
+ * Tre misure: "grande" (il pezzo forte), "medio" (foto e titolo), "breve" (solo titolo e data).
+ * `estratto` si può accendere anche nelle brevi; senza foto adatta, un medio diventa una breve.
  */
-function pezzo(a, { forma = "foto", h = "h3", estratto = true, sezione = false, subito = false } = {}) {
-  const foto = forma !== "testo" && conFoto(a);
-  const f = foto || forma === "grande" ? forma : "testo";
+function pezzo(a, { forma = "medio", h = "h3", estratto = false, sezione = false, subito = false } = {}) {
+  const foto = forma !== "breve" && conFoto(a);
+  const f = foto || forma === "grande" ? forma : "breve";
   const figura = foto
     ? `<a class="pz-foto" href="${a.url}" tabindex="-1" aria-hidden="true"><img src="${a.img.src}" alt="${a.img.alt}" width="${a.img.w}" height="${a.img.h}" ${subito ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></a>`
     : "";
   const dove = sezione ? `<a href="${a.sezione.url}">${a.sezione.nome}</a>, ` : "";
   return (
     `<article class="pz pz--${f}">${figura}<div class="pz-testo">${segnalazione(a)}<${h} class="pz-titolo"><a href="${a.url}">${a.titolo}</a></${h}>` +
-    (estratto && a.estratto ? `<p class="pz-estratto">${a.estratto}</p>` : "") +
-    `<p class="pz-data">${dove}<time datetime="${a.data.slice(0, 10)}">${dataItaliana(a.data)}</time></p></div></article>`
+    ((estratto || forma === "grande") && a.estratto ? `<p class="pz-estratto">${a.estratto}</p>` : "") +
+    `<p class="pz-data">${dove}<time datetime="${a.data.slice(0, 10)}">${dataBreve(a.data)}</time></p></div></article>`
   );
+}
+const pezzi = (lista, opzioni) => lista.map((a) => pezzo(a, opzioni)).join("");
+/** Divide un elenco nelle tre misure: un pezzo forte, `m` medi con la foto, il resto brevi. */
+function tre(lista, m) {
+  const grande = lista.find((a) => conFoto(a) && !a.sponsorizzato) || lista.find((a) => !a.sponsorizzato) || lista[0];
+  const resto = lista.filter((a) => a !== grande);
+  const medi = resto.filter(conFoto).slice(0, m);
+  return { grande, medi, brevi: resto.filter((a) => !medi.includes(a)) };
 }
 
 /* ---------- Parti comuni ---------- */
@@ -223,18 +234,18 @@ function inEvidenza(links) {
   return `<section class="evidenza" aria-label="In evidenza"><div class="container"><p class="evidenza-titolo">In evidenza</p><ul>${links.map((l) => `<li>${l}</li>`).join("")}</ul></div></section>`;
 }
 
-/** Il piè di pagina resta quello delle sorgenti (voci, testi, dati dell'editore), con il disegno sopra. */
+/** Il piè di pagina resta quello delle sorgenti: voci, testi, dati dell'editore. */
 function piede(footer) {
   const f = footer
     .replace(/(<a\b[^>]*class="f-logo"[^>]*>)[\s\S]*?(<\/a>)/, "$1Il Cardine$2")
     .replace(/<a\b[^>]*class="btn"[^>]*href="\/#newsletter"[^>]*>([\s\S]*?)<\/a>/, '<a class="f-iscriviti" href="/#newsletter">$1</a>');
-  return f.replace(/(<footer\b[^>]*>)/, `$1\n<div class="pianta"><span class="pianta-parete"></span>${ATTACCO}<span class="pianta-vetro"></span></div>`);
+  return f;
 }
 
 const GUIDE_TITOLO = "Guide di riferimento";
 /** Riquadro «I più letti» della sorgente: nome vero, e senza gli articoli che la pagina mostra già altrove. */
 function rinominaGuide(h, esclusi = []) {
-  const w = trova(h, /<section class="widget" aria-labelledby="piu-letti"/);
+  const w = trova(h, /<section\b(?=[^>]*class="widget")(?=[^>]*aria-labelledby="piu-letti")/);
   if (!w) return h;
   const voci = trovaTutti(w.html, /<li\b/).filter((li) => !esclusi.includes(attr(li.html, "href")));
   const nuovo = voci.length
@@ -255,13 +266,6 @@ function slot(html, nome) {
 }
 
 /* ---------- Prima pagina ---------- */
-// La pubblicità di mezzo va dentro la colonna, non in fondo: lì toccherebbe la striscia del piè di pagina.
-function dopoIlSecondo(colonna, pubblicita) {
-  const fine = "</article>";
-  const i = colonna.indexOf(fine, colonna.indexOf(fine) + 1);
-  return i < 0 ? colonna + pubblicita : colonna.slice(0, i + fine.length) + pubblicita + colonna.slice(i + fine.length);
-}
-
 function primaPagina(p) {
   const main = trova(p.prima, /<main\b/);
   const h1 = trova(main.dentro, /<h1\b/).html;
@@ -284,45 +288,36 @@ function primaPagina(p) {
   const nl = trova(main.dentro, /<section\b[^>]*id="newsletter"/).html;
   const leader = slot(p.prima, "leaderboard-top") + slot(p.prima, "mobile-top");
 
-  // Tre pezzi grandi con la foto; gli altri in fila, sempre per data.
-  const conF = ultimi.filter(conFoto);
-  const [secondo, ...resto1] = conF;
-  const seconda = resto1.slice(0, 2);
-  const terza = resto1.slice(2, 5);
-  const mostrati = new Set([secondo, ...seconda, ...terza]);
-  const fila = ultimi.filter((a) => !mostrati.has(a));
-
   const testaSezione = (s, breve = false) =>
     `<div class="sez-testa"><h2 id="${s.id}">${s.nome}</h2><a class="more" href="${s.url}">${breve ? 'Tutti<span class="sr-only"> gli articoli' : 'Tutti gli articoli<span class="sr-only">'} di ${s.nome}</span></a></div>`;
   const diSezione = (u) => prendi(PER_DATA, 99, (a) => a.sezione.url === u);
   const sez = Object.fromEntries(SEZIONI.map((s) => [s.url, s]));
 
-  // Efficienza Energetica: tre gruppi per parte dell'edificio.
+  // Ultimi: uno grande, due accanto, tre sotto, e il resto in breve.
+  const u = tre(ultimi, 5);
+
+  // Efficienza Energetica: la casa, un piano per volta. Oltre le brevi che ci stanno, gli altri sono nella sezione.
   const eff = diSezione("/efficienza-energetica/");
   const gruppi = GRUPPI.map((g) => ({ ...g, art: [] }));
   for (const a of eff) gruppi.find((g) => g.prova.test(a.url.split("/")[2])).art.push(a);
-  const colonne = gruppi
-    .filter((g) => g.art.length)
-    .map((g) => {
-      const primo = g.art.find((a) => conFoto(a) && !a.sponsorizzato);
-      const altri = g.art.filter((a) => a !== primo);
-      return `<div class="gruppo${altri.length > 6 ? " gruppo-doppio" : ""}"><h3 class="gruppo-nome">${g.nome}</h3><div class="gruppo-voci">${primo ? pezzo(primo, { forma: "foto", h: "h4" }) : ""}${altri.map((a) => pezzo(a, { forma: "riga", h: "h4", estratto: false })).join("")}${altri.length > 6 ? slot(p.prima, "sidebar-rect") : ""}</div></div>`;
-    })
-    .join("\n");
+  const piano = (quale, testa = "") => {
+    const g = gruppi.find((x) => x.piano === quale);
+    if (!g.art.length) return testa ? `<div class="piano piano-${quale}"><div class="container">${testa}</div></div>` : "";
+    const { grande, medi, brevi } = tre(g.art, 2);
+    const pubblicita = quale === "zoccolo" ? slot(p.prima, "sidebar-rect") : "";
+    return `<div class="piano piano-${quale}"><div class="container">${testa}<h3 class="piano-nome">${g.nome}</h3><div class="piano-griglia">${pezzo(grande, { forma: "grande", h: "h4" })}<div class="piano-medi">${pezzi(medi, { h: "h4" })}</div><div class="piano-brevi">${pezzi(brevi.slice(0, quale === "zoccolo" ? 3 : 4), { forma: "breve", h: "h4" })}${pubblicita}</div></div></div></div>`;
+  };
 
-  // Una sezione con il pezzo con foto da un lato e gli altri accanto.
-  const aDueLati = (u, verso) => {
-    const lista = diSezione(u);
-    const primo = lista.find((a) => conFoto(a) && !a.sponsorizzato) || lista[0];
-    // Sotto la foto grande scendono gli ultimi pezzi, quanto basta perché i due lati finiscano insieme.
-    const altri = lista.filter((a) => a !== primo);
-    const sotto = altri.splice(altri.length - Math.floor(altri.length / 4));
-    return `<section class="sezione" aria-labelledby="${sez[u].id}"><div class="container">${testaSezione(sez[u])}<div class="due-lati ${verso}"><div class="lato-grande">${pezzo(primo, { forma: "grande" })}${sotto.map((a) => pezzo(a, { forma: "riga" })).join("")}</div><div class="accanto">${altri.map((a) => pezzo(a, { forma: "riga" })).join("")}</div></div></div></section>`;
+  // Serramenti: la foto larga quanto la pagina, il titolo sotto; poi due medi e le brevi.
+  const ser = tre(diSezione("/serramenti-infissi/"), 2);
+  // Ristrutturazioni: quattro medi a sinistra, il pezzo forte a destra.
+  const ris = tre(diSezione("/ristrutturazioni/"), 4);
+  const colonna = (url, n, pubblicita = "") => {
+    const { grande, medi, brevi } = tre(diSezione(url), 0);
+    return `<section class="colonna-sez" aria-labelledby="${sez[url].id}">${testaSezione(sez[url], true)}${pezzo(grande, { forma: "medio", estratto: true })}${pezzi([...medi, ...brevi].slice(0, n), { forma: "breve" })}${pubblicita}</section>`;
   };
-  const colonna = (u, forma) => {
-    const lista = diSezione(u);
-    return `<section class="colonna-sez" aria-labelledby="${sez[u].id}">${testaSezione(sez[u], true)}${lista.map((a, i) => pezzo(a, { forma: i === 0 ? forma : "riga", estratto: i === 0 || forma === "testo" })).join("")}</section>`;
-  };
+  const nor = diSezione("/normative/");
+  const inc = tre(diSezione("/incentivi-bonus/"), 0);
 
   const corpo = `
 ${h1}
@@ -330,8 +325,8 @@ ${h1}
 <div class="ap-griglia">
 <div class="ap-testo"><h2 class="ap-titolo"><a href="${apertura.url}">${apertura.titolo}</a></h2>
 <p class="standfirst">${apertura.estratto}</p>
-<p class="pz-data"><a href="${apertura.sezione.url}">${apertura.sezione.nome}</a>, <time datetime="${apertura.data.slice(0, 10)}">${dataItaliana(apertura.data)}</time>${apertura.minuti ? `, ${apertura.minuti} minuti` : ""}</p></div>
-<figure class="ap-foto"><a href="${apertura.url}" tabindex="-1" aria-hidden="true"><img src="${apertura.img.src}" alt="${apertura.img.alt}" width="${apertura.img.w}" height="${apertura.img.h}" fetchpriority="high" decoding="async"></a><figcaption aria-hidden="true">${apertura.img.alt}</figcaption></figure>
+<p class="pz-data"><a href="${apertura.sezione.url}">${apertura.sezione.nome}</a>, <time datetime="${apertura.data.slice(0, 10)}">${dataBreve(apertura.data)}</time>${apertura.minuti ? `, ${apertura.minuti} minuti` : ""}</p></div>
+<figure class="ap-foto"><a href="${apertura.url}" tabindex="-1" aria-hidden="true"><img src="${apertura.img.src}" alt="${apertura.img.alt}" width="${apertura.img.w}" height="${apertura.img.h}" fetchpriority="high" decoding="async"></a></figure>
 </div>
 </section>
 <div class="striscia">${leader}</div>
@@ -340,9 +335,9 @@ ${h1}
 <div class="sez-testa"><h2 id="ultimi">Ultimi articoli</h2><a class="more" href="/sitemap/">Tutti gli articoli</a></div>
 <div class="con-colonna">
 <div class="ultimi">
-<div class="ult-alto">${pezzo(secondo, { forma: "grande" })}<div class="accanto">${seconda.map((a) => pezzo(a, { forma: "foto", estratto: false })).join("")}</div></div>
-<div class="ult-terza">${terza.map((a) => pezzo(a, { forma: "foto" })).join("")}</div>
-<div class="ult-fila">${fila.map((a) => pezzo(a, { forma: "riga", sezione: a.sezione.url !== "/efficienza-energetica/" })).join("")}</div>
+<div class="ult-alto">${pezzo(u.grande, { forma: "grande" })}<div class="accanto">${pezzi(u.medi.slice(0, 2))}</div></div>
+<div class="ult-terza">${pezzi(u.medi.slice(2))}</div>
+<div class="ult-brevi">${u.brevi.map((a) => pezzo(a, { forma: "breve", estratto: true, sezione: a.sezione.url !== "/efficienza-energetica/" })).join("")}</div>
 </div>
 <aside class="sidebar">
 ${guide([], "guide-riferimento")}
@@ -352,40 +347,57 @@ ${slot(p.prima, "sidebar-halfpage")}
 </div>
 </div>
 </section>
-<section class="sezione sez-campo" aria-labelledby="s-efficienza">
-<div class="strati" aria-hidden="true"></div>
-<div class="container">
-${testaSezione(sez["/efficienza-energetica/"])}
-<div class="gruppi">
-${colonne}
-</div>
-</div>
+<section class="casa" aria-labelledby="s-efficienza">
+${piano("tetto", testaSezione(sez["/efficienza-energetica/"]))}
+${piano("facciata")}
+${piano("zoccolo")}
 </section>
-${aDueLati("/serramenti-infissi/", "foto-sinistra")}
-${aDueLati("/ristrutturazioni/", "foto-destra")}
-<section class="sezione sez-campite" aria-label="Materiali, impianti e tecnologie">
+<section class="sezione sez-serramenti" aria-labelledby="s-serramenti"><div class="container">
+${testaSezione(sez["/serramenti-infissi/"])}
+${pezzo(ser.grande, { forma: "grande" })}
+<div class="ser-sotto">${pezzi(ser.medi)}<div class="ser-brevi">${pezzi(ser.brevi, { forma: "breve" })}${slot(p.prima, "infeed-1")}</div></div>
+</div></section>
+<section class="sezione sez-ristrutturazioni" aria-labelledby="s-ristrutturazioni"><div class="container">
+${testaSezione(sez["/ristrutturazioni/"])}
+<div class="ris-griglia">${pezzo(ris.grande, { forma: "grande" })}<div class="ris-medi">${pezzi(ris.medi)}</div></div>
+</div></section>
+<section class="sezione sez-tre" aria-label="Materiali, impianti e tecnologie">
 <div class="container tre-colonne">
-${colonna("/materiali-costruzione/", "foto")}
-${colonna("/impianti/", "foto")}
-<div class="colonna-doppia">${colonna("/tecnologie-innovazione/", "foto")}${slot(p.prima, "infeed-1")}</div>
+${colonna("/materiali-costruzione/", 1)}
+${colonna("/impianti/", 1)}
+${colonna("/tecnologie-innovazione/", 1, slot(p.prima, "infeed-2"))}
 </div>
 </section>
-<section class="sezione" aria-label="Regole e incentivi">
-<div class="container due-colonne">
-<div class="colonna-doppia">${dopoIlSecondo(colonna("/normative/", "testo"), slot(p.prima, "infeed-2"))}</div>
-${colonna("/incentivi-bonus/", "foto")}
+<section class="sezione sez-regole" aria-label="Regole e incentivi">
+<div class="container regole-griglia">
+<section class="colonna-sez" aria-labelledby="s-normative">${testaSezione(sez["/normative/"], true)}<div class="nor-elenco">${pezzi(nor.slice(0, 4), { forma: "breve", estratto: true })}</div></section>
+<section class="colonna-sez" aria-labelledby="s-incentivi">${testaSezione(sez["/incentivi-bonus/"], true)}${pezzo(inc.grande, { forma: "grande" })}${pezzi(inc.brevi.slice(0, 3), { forma: "breve" })}</section>
 </div>
 </section>
 `;
-  // Controllo: ogni articolo pubblicato è in prima pagina, una volta sola.
+  // Controllo: nessun articolo due volte in prima pagina; quelli che non ci stanno sono i più vecchi della loro sezione.
+  const fuori = [];
   for (const a of ARTICOLI.values()) {
     const n = corpo.split(`<a href="${a.url}">`).length - 1;
-    if (n !== 1) throw new Error(`Prima pagina: ${a.url} compare ${n} volte`);
+    if (n > 1) throw new Error(`Prima pagina: ${a.url} compare ${n} volte`);
+    if (!n) fuori.push(a.url);
   }
+  if (fuori.length) console.log(`Prima pagina: ${fuori.length} articoli solo nella loro sezione`);
   return { main: main.apertura + corpo + "</main>", slotUsati: true };
 }
 
 /* ---------- Sezioni ---------- */
+/** Una sezione con pochi articoli finirebbe subito: in fondo ha i più recenti delle altre, uno o due per sezione. */
+function altrove(s) {
+  const presi = [];
+  for (const a of PER_DATA) {
+    if (a.sezione === s || a.sponsorizzato || !conFoto(a) || presi.filter((b) => b.sezione === a.sezione).length === 2) continue;
+    presi.push(a);
+    if (presi.length === 8) break;
+  }
+  const dove = { h: "h3", sezione: true };
+  return `<section class="container altrove" aria-labelledby="altrove"><h2 id="altrove">Dalle altre sezioni</h2><div class="alt-medi">${pezzi(presi.slice(0, 4), dove)}</div><div class="alt-brevi">${pezzi(presi.slice(4), { ...dove, forma: "breve" })}</div></section>`;
+}
 function paginaSezione(p, s) {
   const main = trova(p.prima, /<main\b/);
   const testa = trova(main.dentro, /<div class="container page-head"/).dentro;
@@ -424,26 +436,38 @@ function paginaSezione(p, s) {
   const altri = lista.filter((a) => a !== primo);
   const lead = slot(p.prima, "leaderboard-top") + slot(p.prima, "mobile-top");
   // Accanto alla colonna stanno i più recenti; il resto continua sotto a tutta larghezza.
-  const poche = altri.length <= 4;
-  const accanto = altri.length <= 8 ? altri : altri.slice(0, 6);
-  const sotto = altri.slice(accanto.length);
-  const elenco = (lista, stretto) => (lista.length ? `<div class="elenco${stretto ? " elenco-stretto" : ""}">${lista.map((a) => pezzo(a, { forma: "riga", h: "h2" })).join("")}</div>` : "");
+  // A gruppi: prima i medi con la foto, poi le brevi, e si ricomincia. Così non ci sono file lunghe di soli titoli.
+  const gruppo = (lista, m, b) => {
+    const medi = lista.filter(conFoto).slice(0, m);
+    const brevi = lista.filter((a) => !medi.includes(a)).slice(0, b);
+    const presi = new Set([...medi, ...brevi]);
+    const html =
+      (medi.length ? `<div class="sz-medi">${pezzi(medi, { h: "h2", estratto: true })}</div>` : "") +
+      (brevi.length ? `<div class="sz-brevi">${pezzi(brevi, { forma: "breve", h: "h2", estratto: true })}</div>` : "");
+    return { html, resto: lista.filter((a) => !presi.has(a)) };
+  };
+  const vicino = gruppo(altri, 2, 4);
+  let sotto = "";
+  for (let resto = vicino.resto; resto.length; ) {
+    const g = gruppo(resto, 3, resto.length <= 6 ? 6 : 3);
+    sotto += g.html;
+    resto = g.resto;
+  }
   const corpo = `
-<div class="testa-sezione"><div class="container">${briciole}<div class="ts-griglia">${h1}${intro}</div></div><div class="strati" aria-hidden="true"></div></div>
+<div class="testa-sezione"><div class="container">${briciole}<div class="ts-griglia">${h1}${intro}</div></div></div>
 <div class="container">
 <div class="con-colonna">
 <div>
 ${pezzo(primo, { forma: "grande", h: "h2", subito: true })}
-${elenco(accanto, true)}
-${poche ? `<div class="percorsi">${percorsi.join("\n")}</div>` : ""}
-${correlate.join("\n")}
+${vicino.html}
 </div>
-${rinominaGuide(aside, lista.map((a) => a.url))}
+${rinominaGuide(aside, lista.map((a) => a.url)).replace(/<\/aside>\s*$/, `${correlate.join("\n")}</aside>`)}
 </div>
 </div>
 <div class="striscia">${lead}</div>
-${poche ? "" : `<div class="percorsi percorsi-largo"><div class="container${percorsi.length > 1 ? " percorsi-due" : ""}">${percorsi.join("\n")}</div></div>`}
-${sotto.length ? `<div class="container">${elenco(sotto, false)}</div>` : ""}
+${percorsi.length ? `<div class="percorsi percorsi-largo"><div class="container${percorsi.length > 1 ? " percorsi-due" : ""}">${percorsi.join("\n")}</div></div>` : ""}
+${sotto ? `<div class="container sz-sotto">${sotto}</div>` : ""}
+${sotto ? "" : altrove(s)}
 `;
   return { main: main.apertura + corpo + "</main>" };
 }
@@ -470,12 +494,58 @@ const linkInterni = (html) => new Set([...html.matchAll(/href="(\/[a-z0-9-]+\/[a
 function vicini(a, esclusi, n) {
   const parole = (u) => new Set(u.split("/")[2].split("-").filter((w) => w.length > 4));
   const mie = parole(a.url);
-  return PER_DATA.filter((b) => b.url !== a.url && !esclusi.has(b.url) && !b.sponsorizzato)
+  return PER_DATA.filter((b) => b.url !== a.url && !esclusi.has(b.url) && !b.sponsorizzato && conFoto(b))
     .map((b, i) => ({ b, voto: (b.sezione === a.sezione ? 3 : 0) + [...parole(b.url)].filter((w) => mie.has(w)).length * 2 - i / 100 }))
     .sort((x, y) => y.voto - x.voto)
     .slice(0, n)
     .map((x) => x.b);
 }
+
+// Quello che l'impaginazione aggiunge dentro il corpo di un articolo: serve anche al controllo finale, che lo toglie prima di confrontare.
+const APRE_FRA = '<aside class="fra-testo" aria-label="Leggi anche">';
+/** A metà lettura, davanti a un titolo, un altro articolo da aprire. */
+function conLeggiAnche(corpo, b) {
+  if (!b) return corpo;
+  const base = /^\s*<div data-editorial-body>/.test(corpo) ? 1 : 0;
+  const livello = (i) => {
+    let n = 0;
+    for (const m of corpo.slice(0, i).matchAll(/<(\/?)(?:div|section|aside|nav|figure|ul|ol|table|article|details|blockquote)\b[^>]*>/g)) n += m[1] ? -1 : 1;
+    return n;
+  };
+  const titoli = [...corpo.matchAll(/<h2\b/g)].map((m) => m.index).filter((i) => livello(i) === base).slice(2);
+  if (!titoli.length) return corpo;
+  const meta = corpo.length / 2;
+  const qui = titoli.reduce((x, y) => (Math.abs(y - meta) < Math.abs(x - meta) ? y : x));
+  return `${corpo.slice(0, qui)}${APRE_FRA}<p class="fra-nome">Leggi anche</p>${pezzo(b, { h: "p" })}</aside>${corpo.slice(qui)}`;
+}
+/** Sul telefono una tabella con tre o più colonne si legge a schede: ogni cella porta il nome della sua colonna. */
+function tabelleASchede(corpo) {
+  for (const t of trovaTutti(corpo, /<table\b/).reverse()) {
+    const righe = trovaTutti(t.html, /<tr\b/);
+    const nomi = righe.length ? trovaTutti(righe[0].html, /<t[hd]\b/).map((c) => testo(c.dentro).replace(/"/g, "&quot;")) : [];
+    if (nomi.length < 3 || !/<thead\b/.test(t.html)) continue;
+    let html = t.html;
+    for (const r of righe.slice(1).reverse()) {
+      let riga = r.html;
+      trovaTutti(riga, /<t[hd]\b/).map((c, i) => ({ c, i })).reverse().forEach(({ c, i }) => {
+        if (i && nomi[i]) riga = riga.slice(0, c.da + 3) + ` data-voce="${nomi[i]}"` + riga.slice(c.da + 3);
+      });
+      html = html.slice(0, r.da) + riga + html.slice(r.a);
+    }
+    corpo = corpo.slice(0, t.da) + html.replace(/^<table\b/, '<table data-schede=""') + corpo.slice(t.a);
+  }
+  return corpo;
+}
+/** Il corpo com'è nella sorgente: senza ciò che aggiunge l'impaginazione e senza la copertina, che passa in testa. */
+const spoglio = (html) =>
+  html
+    .replace(new RegExp(APRE_FRA + "[\\s\\S]*?</aside>", "g"), "")
+    .replace(/ data-voce="[^"]*"| data-schede=""| id="par-\d+"/g, "")
+    .replace(/<figure\b[^>]*class="[^"]*article-(?:hero|cover)[^"]*"[^>]*>[\s\S]*?<\/figure>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+/** In testa la foto; la copertina con il titolo scritto dentro ripeterebbe l'H1 e va, piccola, nella colonna. */
+const conTitolo = (a) => COPERTINE_CON_TITOLO.has(a.url);
 
 function articoloLungo(p, a) {
   let main = trova(p.prima, /<main\b/).html;
@@ -488,6 +558,26 @@ function articoloLungo(p, a) {
     main = main.slice(0, corpo.da) + nav + nuovo + main.slice(corpo.a);
   }
   main = main.replace(/class="article-layout(?: container)?"/, 'class="article-layout container"');
+  // La copertina esce dal corpo e passa sotto il titolo, larga quanto la pagina.
+  let copertina = "";
+  const dentro = trova(main, /<(?:div|article|section)\b[^>]*class="article-body[^>]*>/);
+  const fig = trova(dentro.html, /<figure\b[^>]*class="[^"]*article-(?:hero|cover)/);
+  let testoCorpo = dentro.html;
+  if (fig) {
+    copertina = fig.html;
+    testoCorpo = senza(testoCorpo, fig);
+  }
+  const aperto = /^<[^>]+>/.exec(testoCorpo)[0];
+  const chiuso = /<\/\w+>$/.exec(testoCorpo)[0];
+  const [consiglio] = vicini(a, linkInterni(main), 1);
+  testoCorpo = aperto + tabelleASchede(conLeggiAnche(testoCorpo.slice(aperto.length, -chiuso.length), consiglio)) + chiuso;
+  main = main.slice(0, dentro.da) + testoCorpo + main.slice(dentro.a);
+  if (conTitolo(a) && copertina) main = main.replace(/<aside\b[^>]*class="sidebar"[^>]*>/, (t) => t + copertina);
+  const capo = trova(main, /<header\b[^>]*article-head/);
+  const pref = trova(main, /<div class="gpref-wrap container"/);
+  const fine = pref ? pref.a : capo.a;
+  const foto = copertina && !conTitolo(a);
+  main = `${main.slice(0, capo.da)}<div class="ap-articolo${foto ? " con-foto" : ""}">${main.slice(capo.da, fine)}</div>${foto ? `<div class="ap-copertina"><div class="container">${copertina}</div></div>` : ""}${main.slice(fine)}`;
   // Correlati: le stesse card di prima, con la forma nuova.
   const cor = trova(main, /<section class="related container"/);
   if (cor) {
@@ -497,9 +587,14 @@ function articoloLungo(p, a) {
       const art = ARTICOLI.get(attr(h.dentro, "href"));
       if (!art) return c.html;
       const est = trova(c.html, /<p class="card-excerpt"/);
-      return pezzo({ ...art, titolo: trova(h.dentro, /<a\b/).dentro.trim(), estratto: est ? est.dentro.trim() : "" }, { forma: "foto" });
+      return pezzo({ ...art, titolo: trova(h.dentro, /<a\b/).dentro.trim(), estratto: est ? est.dentro.trim() : "" }, { estratto: true });
     });
-    main = main.slice(0, cor.da) + cor.html.replace(griglia.html, `<div class="related-grid">${card.join("")}</div>`) + main.slice(cor.a);
+    const brevi = vicini(a, linkInterni(main), 4);
+    main = main.slice(0, cor.da) + cor.html.replace(griglia.html, `<div class="related-grid">${card.join("")}</div><div class="alt-brevi">${pezzi(brevi, { forma: "breve" })}</div>`) + main.slice(cor.a);
+  } else {
+    // Senza correlati nella sorgente la pagina finirebbe sull'ultima riga: anche qui si propone altro da leggere.
+    const altri = vicini(a, linkInterni(main), 7);
+    main = main.replace(/<\/main>\s*$/, `<section class="related container" aria-labelledby="leggi-anche"><h2 id="leggi-anche">Leggi anche</h2><div class="related-grid">${pezzi(altri.slice(0, 3), { estratto: true })}</div><div class="alt-brevi">${pezzi(altri.slice(3), { forma: "breve" })}</div></section></main>`);
   }
   return { main };
 }
@@ -531,20 +626,24 @@ function articoloSemplice(p, a) {
     .map((x) => x.html.replace('class="container"', 'class="rimando"')).join("");
   const collegati = linkInterni(r + rimando);
   const sezione = PER_DATA.filter((b) => b.sezione === a.sezione && b.url !== a.url && !b.sponsorizzato && !collegati.has(b.url)).slice(0, 5);
-  const altri = vicini(a, new Set([...collegati, ...sezione.map((b) => b.url)]), 4);
-  const esclusiGuide = [...sezione, ...altri].map((b) => b.url).concat(a.url);
+  const [consiglio, ...tutti] = vicini(a, new Set([...collegati, ...sezione.map((b) => b.url)]), 8);
+  const altri = tutti.slice(0, 3);
+  const inBreve = tutti.slice(3);
+  const esclusiGuide = [...sezione, consiglio, ...tutti].map((b) => b.url).concat(a.url);
+  const foto = figura && !conTitolo(a);
   return {
     main: `${main.apertura}<article class="articolo">
-<header class="article-head container">${nav}${occhiello}${h1}<div class="firma-riga">${firma}${gpref}</div></header>
+<div class="ap-articolo${foto ? " con-foto" : ""}"><header class="article-head container">${nav}${occhiello}${h1}${a.estratto ? `<p class="standfirst">${a.estratto}</p>` : ""}<div class="firma-riga">${firma}${gpref}</div></header></div>
+${foto ? `<div class="ap-copertina"><div class="container">${figura}</div></div>` : ""}
 <div class="article-layout container">
 ${indiceVecchio || indiceNuovo}
-<div class="article-body">${figura}${corpo.trim()}${rimando}</div>
+<div class="article-body">${tabelleASchede(conLeggiAnche(corpo.trim(), consiglio))}${rimando}</div>
 <aside class="sidebar">
-<section class="widget" aria-labelledby="stessa-sezione"><h2 class="w-title" id="stessa-sezione">Nella stessa sezione</h2>${sezione.map((b, i) => pezzo(b, { forma: i === 0 ? "foto" : "testo", estratto: false })).join("")}</section>
+${foto ? "" : figura}<section class="widget" aria-labelledby="stessa-sezione"><h2 class="w-title" id="stessa-sezione">Nella stessa sezione</h2>${sezione.map((b, i) => pezzo(b, { forma: i === 0 ? "medio" : "breve" })).join("")}</section>
 ${guide(esclusiGuide, "guide-riferimento")}
 </aside>
 </div>
-<section class="related container" aria-labelledby="leggi-anche"><h2 id="leggi-anche">Leggi anche</h2><div class="related-grid">${altri.map((b) => pezzo(b, { forma: "foto" })).join("")}</div></section>
+<section class="related container" aria-labelledby="leggi-anche"><h2 id="leggi-anche">Leggi anche</h2><div class="related-grid">${pezzi(altri, { estratto: true })}</div>${inBreve.length ? `<div class="alt-brevi">${pezzi(inBreve, { forma: "breve" })}</div>` : ""}</section>
 </article></main>`,
   };
 }
@@ -561,7 +660,7 @@ for (const p of SITO.values()) {
   h = h
     .replace(/<link\b[^>]*href="https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>\s*/g, "")
     .replace(STILE_GUIDA, "")
-    .replace(/(<meta\b(?=[^>]*name="theme-color")[^>]*content=")[^"]*"/, '$1#f3f2ef"')
+    .replace(/(<meta\b(?=[^>]*name="theme-color")[^>]*content=")[^"]*"/, '$1#ffffff"')
     .replace(/<link\b[^>]*href="\/css\/style\.css"[^>]*>/, `<link rel="preload" href="/assets/fonts/spectral-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/css/style.css?v=${V_CSS}">`);
   if (!h.includes(`style.css?v=${V_CSS}`)) throw new Error(`${p.url}: foglio di stile non trovato`);
   h = h.replace("</body>", `<script defer src="/js/cardine.js?v=${V_JS}"></script>\n</body>`);
@@ -577,6 +676,8 @@ for (const p of SITO.values()) {
     // Nella 404 le stesse guide sono già nel testo: nella colonna sarebbero doppie.
     const doppie = main.html.includes("<h2>Gli articoli più letti</h2>") ? [...linkInterni(main.html)] : [];
     nuovo = rinominaGuide(main.html, doppie).replace("<h2>Gli articoli più letti</h2>", `<h2>${GUIDE_TITOLO}</h2>`);
+    // Nella mappa i contenuti aziendali si riconoscono come negli altri elenchi.
+    if (p.url === "/sitemap/") nuovo = nuovo.replace(/<a\b[^>]*href="([^"]+)"[^>]*>/g, (tag, u) => (ARTICOLI.get(u)?.sponsorizzato ? segnalazione(ARTICOLI.get(u)) + tag : tag));
   }
 
   // --- testata e piè di pagina al posto dei blocchi comuni
@@ -611,7 +712,7 @@ for (const p of SITO.values()) {
     const blocco = (x) => {
       const e = trova(x, /<div\b[^>]*(?:class="article-body"|data-editorial-body)[^>]*>/);
       const dentro = trova(x, /<div data-editorial-body>/);
-      return (dentro || e).dentro.replace(/ id="par-\d+"/g, "").trim();
+      return spoglio((dentro || e).dentro);
     };
     if (blocco(p.prima) !== blocco(h)) throw new Error(`${p.url}: il corpo dell'articolo non coincide con la sorgente`);
   }

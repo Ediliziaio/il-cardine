@@ -404,7 +404,11 @@ function paginaSezione(p, s) {
   const testiCoda = new Map();
   for (const c of trovaTutti(coda, /<section\b/)) {
     const url = (/href="([^"]+)"/.exec(c.html) || [])[1];
-    if (!ARTICOLI.has(url)) throw new Error(`${p.url}: riquadro in coda senza articolo riconosciuto`);
+    // Un riquadro che non annuncia un articolo resta in pagina: non deve fermare la pubblicazione.
+    if (!ARTICOLI.has(url)) {
+      percorsi.push(c.html.replace(/ style="[^"]*"/g, ""));
+      continue;
+    }
     const par = trovaTutti(c.dentro, /<p\b/).map((x) => x.dentro).filter((x) => !/<a\b/.test(x)).map((x) => x.trim());
     testiCoda.set(url, par);
   }

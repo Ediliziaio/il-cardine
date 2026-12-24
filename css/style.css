@@ -49,25 +49,25 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .testata { border-bottom: 2px solid var(--inchiostro); }
 .testata-griglia { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; column-gap: 24px; }
 .parete { grid-column: 1; grid-row: 1 / 4; background: url("/assets/disegno/parete-verticale.svg") 0 0 / 84px auto repeat-y; }
-.servizio { grid-column: 2 / 4; grid-row: 1; display: flex; justify-content: space-between; gap: 24px; font-size: .875rem; color: var(--grigio); padding-top: 6px; }
-.tb-date { padding: 8px 0; }
+.servizio { grid-column: 2 / 4; grid-row: 1; display: flex; justify-content: space-between; gap: 24px; font-size: .875rem; color: var(--grigio); padding-top: 3px; }
+.tb-date { padding: 4px 0; white-space: nowrap; }
 .tb-links { display: flex; gap: 4px; margin-right: -10px; }
-.tb-links a { padding: 8px 10px; text-decoration: none; }
+.tb-links a { padding: 4px 10px; text-decoration: none; white-space: nowrap; }
 .tb-links a:hover { text-decoration: underline; }
-.nome-blocco { grid-column: 2; grid-row: 2; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 26px; padding: 2px 0 12px; }
-.nome { font: 600 3.6rem/1 var(--titoli); letter-spacing: -.025em; text-decoration: none; }
+.nome-blocco { grid-column: 2; grid-row: 2; display: flex; align-items: baseline; flex-wrap: wrap; align-content: center; column-gap: 22px; padding: 0 0 7px; }
+.nome { font: 600 2.6rem/1 var(--titoli); letter-spacing: -.025em; text-decoration: none; }
 .nome:hover { color: inherit; }
-.mh-tagline { max-width: 25em; font-size: .9375rem; line-height: 1.35; color: var(--grigio); }
+.mh-tagline { max-width: 40em; font-size: .9375rem; line-height: 1.35; color: var(--grigio); }
 .cerca { grid-column: 3; grid-row: 2; align-self: center; display: flex; width: 250px; border-bottom: 1.5px solid var(--inchiostro); }
-.cerca input { flex: 1; min-width: 0; height: 40px; padding: 0 4px; border: 0; background: none; font-size: 1rem; }
+.cerca input { flex: 1; min-width: 0; height: 36px; padding: 0 4px; border: 0; background: none; font-size: 1rem; }
 .cerca input::placeholder { color: var(--grigio); opacity: 1; }
-.cerca button { width: 40px; height: 40px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.cerca button { width: 40px; height: 36px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
 .cerca button:hover { color: var(--mattone); }
 .cerca-tel { display: none; }
 .mainnav { grid-column: 2 / 4; grid-row: 3; min-width: 0; border-top: 1px solid var(--linea); }
 .mainnav ul { position: relative; display: flex; justify-content: space-between; gap: 4px; list-style: none; margin: 0 -10px; overflow-x: auto; scrollbar-width: none; }
 .mainnav ul::-webkit-scrollbar { display: none; }
-.mainnav a { display: block; padding: 11px 10px 10px; font-size: 1rem; font-weight: 580; line-height: 1.3; text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; }
+.mainnav a { display: block; padding: 9px 10px 7px; font-size: 1rem; font-weight: 580; line-height: 1.3; text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; }
 .mainnav a:hover { border-color: var(--linea); }
 .mainnav [aria-current] { border-color: var(--mattone); }
 .mainnav a:focus-visible, .tb-links a:focus-visible { outline-offset: -3px; }
@@ -496,11 +496,15 @@ details[open] > :last-child { margin-bottom: 14px; }
   .ap-griglia { grid-template-columns: var(--bordo) minmax(0, 5fr) 32px minmax(0, 7fr); }
   .ap-foto { grid-column: 4; }
   .mh-tagline { display: none; }
+  .tb-links { gap: 0; margin-right: -8px; }
+  .tb-links a { padding-inline: 8px; }
   .regole-griglia { gap: 30px; }
 }
 
 /* ---------- Tavoletta ---------- */
 @media (max-width: 940px) {
+  .tb-date { display: none; }
+  .servizio { justify-content: flex-end; }
   :root { --aria: 30px; }
   .con-colonna, .layout-main { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .article-layout { display: flex; flex-direction: column; }
